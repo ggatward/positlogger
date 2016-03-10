@@ -1,0 +1,998 @@
+/* Stylesheet for PositLogger
+  Created by: Geoff Gatward
+  Date Created: December 2013
+  Last Modified: December 2013
+*/
+
+/* Table of Contents
+  - Layout
+  - Nav Menu
+  - Google Map
+  - Date Chooser
+  - Device Filter
+*/
+
+
+/* ------------------------------------------------------------------------------------------------ */
+/* =Layout */
+
+html {
+  min-height:100%;
+  position:relative;
+}
+
+body {
+  height: 100%;
+  font: 13px/22px Helvetica, Arial;
+}
+
+#wrapper {
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:0;
+  right:0;
+  overflow:hidden;
+}
+
+#header {
+  background: black;
+  background: -webkit-linear-gradient(left, black , gray); /* For Safari */
+  background: -o-linear-gradient(right, black, gray); /* For Opera 11.1 to 12.0 */
+  background: -moz-linear-gradient(right, black, gray); /* For Firefox 3.6 to 15 */
+  background: -ms-linear-gradient(right, black , gray);
+  background: linear-gradient(to right, black , gray); /* Standard syntax */
+  height: 75px;
+  text-align: center;
+  border-bottom-style: ridge;
+  border-width: 5px;
+  border-color: gray;
+}
+#header-left {
+  padding-left: 20px;
+  padding-top: 5px;
+  position: absolute;
+}
+#header-right {
+  float: right;
+}
+
+#sidebar {
+  background-color: #151515;
+  width: 180px;
+  height: 100%;
+  float: left; 
+  padding-left: 10px;
+  padding-right: 10px;
+  border-right-style: ridge;
+  border-width: 5px;
+  border-color: gray;
+  color: #ccc;
+  position: relative;
+}
+
+#content-menu {
+  background-color: #151515;
+  left: 0px;
+  height: 2em;		/* Set to 2x the height of the font used */
+  text-align: center;
+  color: #ccc;
+}
+
+#content {
+  background-color: #e3e3e3;
+  left: 0px;
+  height: 100%;    	/* need to define a height so IE plays nicely */
+  text-align: center;
+}
+#logincontent {
+  background-color: #ffffff;
+  left: 0px;
+  height: 100%;         /* need to define a height so IE plays nicely */
+  text-align: center;
+}
+#container {
+  position: absolute;
+  z-index: 100;
+  background: rgba(200, 200, 200, 0.9);
+  width: 55%;
+  height: 55%;
+  left: 250px;
+  margin: 0 auto;
+  margin-top: 5%;
+  padding-left: 30px;
+  padding-right: 30px;
+  padding-bottom: 30px;
+  -webkit-border-radius: 13px;
+  -moz-border-radius: 13px;
+  -ms-border-radius: 13px;
+  -o-border-radius: 13px;
+  border-radius: 13px;
+ overflow: auto; 
+}
+
+#paypalthanks {
+  position: absolute;
+  z-index: 100;
+  background: rgba(200, 200, 200, 0.9);
+  width: 45%;
+  height: 22%;
+  left: 300px;
+  margin: 0 auto;
+  margin-top: 5%;
+  padding-left: 30px;
+  padding-right: 30px;
+  padding-bottom: 30px;
+  -webkit-border-radius: 13px;
+  -moz-border-radius: 13px;
+  -ms-border-radius: 13px;
+  -o-border-radius: 13px;
+  border-radius: 13px;
+ overflow: auto;
+}
+
+#footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 30px;
+  background: black;
+  color: #ccc;
+  border-top-style: ridge;
+  border-width: 5px;
+  border-color: gray;
+  padding-left: 10px;
+}
+
+#SPOTaup,
+#HFRCaup {
+  margin-left: auto;
+  margin-right: auto;
+  background: #FFFF99;
+  border: 1px solid black;
+  width: 75%;
+  text-align: left;
+}
+
+
+/* ------------------------------------------------------------------------------------------------ */
+/* =Login box */
+
+#login {
+  margin: 0 auto;
+  position: absolute;
+  z-index: 100;
+  background: rgba(255, 255, 255, 1);
+  height: 55%;
+  left: 35%;
+  margin-top: 230px;
+  text-align: center;
+  text-shadow: 0 1px 0 #fff;
+  width: 350px;
+  padding: 20px 20px 20px;
+  border-radius: 3px;
+  border: solid 1px black;
+  height: 220px;
+}
+#reset {
+  margin: 0 auto;
+  position: absolute;
+  z-index: 100;
+  background: rgba(255, 255, 255, 1);
+  height: 55%;
+  left: 35%;
+  margin-top: 180px;
+  text-align: center;
+  text-shadow: 0 1px 0 #fff;
+  width: 350px;
+  padding: 20px 20px 20px;
+  padding-bottom: 60px;
+  border-radius: 3px;
+  border: solid 1px black;
+  height: 180px;
+}
+#register {
+  margin: 0 auto;
+  position: absolute;
+  z-index: 100;
+  background: rgba(255, 255, 255, 1);
+  height: 55%;
+  left: 35%;
+  margin-top: 80px;
+  text-align: center;
+  text-shadow: 0 1px 0 #fff;
+  width: 350px;
+  padding: 20px 20px 20px;
+  padding-bottom: 60px;
+  border-radius: 3px;
+  border: solid 1px black;
+  height: 360px;
+}
+#login h1,
+#reset h1,
+#register h1 {
+  margin: -20px -20px 21px;
+  line-height: 40px;
+  font-size: 25px;
+  font-weight: bold;
+  color: #555;
+  text-align: center;
+  text-shadow: 0 1px white;
+  background: #f3f3f3;
+  border-bottom: 1px solid #cfcfcf;
+  border-radius: 3px 3px 0 0;
+}
+#login form input[type=text], 
+#login form input[type=password],
+#reset form input[type=text],
+#reset form input[type=email],
+#register form input[type=text],
+#register form input[type=password],
+#register form input[type=email] { 
+  -webkit-border-radius: 3px;
+  -moz-border-radius: 3px;
+  -ms-border-radius: 3px;
+  -o-border-radius: 3px;
+  border-radius: 3px;
+  -webkit-box-shadow: 0 1px 0 #fff, 0 -2px 5px rgba(0,0,0,0.08) inset;
+  -moz-box-shadow: 0 1px 0 #fff, 0 -2px 5px rgba(0,0,0,0.08) inset;
+  -ms-box-shadow: 0 1px 0 #fff, 0 -2px 5px rgba(0,0,0,0.08) inset;
+  -o-box-shadow: 0 1px 0 #fff, 0 -2px 5px rgba(0,0,0,0.08) inset;
+  box-shadow: 0 1px 0 #fff, 0 -2px 5px rgba(0,0,0,0.08) inset;
+  background: #eae7e7 url(images/sprites.png) no-repeat;
+  border: 1px solid #c8c8c8;
+  color: #777;
+  font: 13px Helvetica, Arial, sans-serif;
+  x-margin: 0 0 10px;
+  padding: 10px 10px 10px 40px;
+  x-width: 70%;
+}
+.normal { width: 70%; }
+.captcha { width: 25%; }
+
+#login form input[type="text"]:focus,
+#login form input[type="password"]:focus, 
+#reset form input[type="text"]:focus,
+#reset form input[type="email"]:focus,
+#register form input[type="text"]:focus,
+#register form input[type="password"]:focus,
+#register form input[type="email"]:focus {
+  -webkit-box-shadow: 0 0 2px #ed1c24 inset;
+  -moz-box-shadow: 0 0 2px #ed1c24 inset;
+  -ms-box-shadow: 0 0 2px #ed1c24 inset;
+  -o-box-shadow: 0 0 2px #ed1c24 inset;
+  box-shadow: 0 0 2px #ed1c24 inset;
+  background-color: #fff;
+  border: 1px solid #ed1c24;
+  outline: none;
+}
+#login form div a,
+#reset form div a {
+  color: #004a80;
+  float: right;
+  font-size: 12px;
+  margin: 30px 15px 0 0;
+  text-decoration: underline;
+}
+#register form div a {
+  text-decoration: underline;
+}
+
+/* ------------------------------------------------------------------------------------------------ */
+/* =Nav Menu */
+
+.nav-menu {
+  list-style: none;
+  margin: 0;
+  margin: 0;
+  padding: 0;
+}
+.nav-menu ul {
+  height: 2em;
+  border-bottom: solid 1px;
+}
+.nav-menu li {
+  float: left;
+  margin-left: 3px;    /* Spacing between tabs */
+}
+/* Default style of a link element - set visited style to match normal style */
+.nav-menu a:link, 
+.nav-menu a:visited {
+  background: url(images/navtabs.png) right 30px;   /* Anchor at RHS of image sprite, starting 30px down */
+  color: #ccc;			/* Text colour */
+  display: block;
+  height: 2em;
+  text-decoration: none;
+  margin-left: 10px;
+}
+.nav-menu a span {
+  background: url(images/navtabs.png) left 30px;    /* Anchor at LHS of image sprite starting @30px */
+  display: block;
+  height: 2em;
+  margin-right: 14px;
+  margin-left: -10px;	/* Had to set a negative margin for the tab rounded corner to display properly ?? */
+  padding-left: 14px;
+}
+/* Tab style when hover */
+.nav-menu a:hover {
+  background: url(images/navtabs.png) right 0px;
+  display: block;
+}
+.nav-menu a:hover span {
+  background: url(images/navtabs.png) left 0px;
+  display: block;
+}
+/* Tab style for active tab - overrides some of the defaults above */
+.selected a:link, 
+.selected a:visited, 
+.selected a:hover {
+  background: url(images/navtabs.png) right 0px;
+  display: block;
+}
+.selected a span, 
+.selected a:hover span {
+  background: url(images/navtabs.png) left 0px;
+  display: block;
+}
+
+/* ------------------------------------------------------------------------------------------------ */
+/* =Google Map */
+
+#map_canvas {
+  height: 100%;   
+}
+#googleattr-index {
+  z-index: 10000;
+  position: absolute;
+  bottom: 35px;
+  right: 5px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #888;
+}
+#googlelogo-index {
+  z-index: 10000;
+  position: absolute;
+  bottom: 30px;
+  left: 5px;
+}
+#googleattr-main {
+  z-index: 10000;
+  position: absolute;
+  bottom: 0px;
+  right: 5px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #888;
+}
+#googlelogo-main {
+  z-index: 10000;
+  position: absolute;
+  bottom: 0px;
+  left: 210px;
+}
+
+
+
+/* ------------------------------------------------------------------------------------------------ */
+/* =Date Chooser */
+
+#datechooser {
+  padding-top: 0px;
+  padding-bottom: 10px;
+}
+
+#datechooser label {
+  float: left;
+  width: 20%;
+  text-align: right;
+  margin-right: 0.5em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -o-text-overflow: ellipsis;
+}
+.datechooser-submit {
+  margin-left: 20%;
+  padding-left: 0.5em;
+}
+
+/* ------------------------------------------------------------------------------------------------ */
+/* =Device Filter */
+
+#devicefilter {
+  padding-top: 0px;
+  padding-bottom: 10px;
+  width: 100%;
+}
+#devicefilter label {
+  display: block;
+  padding-left: 30%;
+  text-indent: -15px;
+}
+#devicefilter input {
+  width: 13px;
+  height: 13px;
+  padding: 0;
+  margin:0;
+  vertical-align: bottom;
+  position: relative;
+  top: -3px;
+  *overflow: hidden;
+}
+
+/* ------------------------------------------------------------------------------------------------ */
+/* =Posit List */
+
+#positlist {
+  width: 100%;
+  margin-top: 10px;
+}
+
+#captchadiv img {
+  vertical-align: middle;
+}
+
+/* ------------------------------------------------------------------------------------------------ */
+/* =Device Add Sections */
+
+#deviceadd {
+  padding-top: 0px;
+  padding-bottom: 10px;
+  width: 100%;
+  display: block;
+  text-align: center;
+}
+
+#devicelist {
+  width: 100%;
+  margin-top: 10px;
+}
+
+#EditDevice {
+  display: inline-block;
+  width: 70%;
+  padding-bottom: 0px;
+  overflow: auto;
+  height: 80%;
+}
+
+#NewDevList {
+  display: inline-block;
+  width: 60%;
+  padding-bottom: 30px;
+}
+
+#AddSpotDevice, 
+#AddHfrcDevice {
+  display: inline-block;
+  width: 70%;
+  padding-bottom: 0px;
+  text-align: left;
+  overflow: auto;
+  height: 75%;
+}
+
+#AddSpotDevice h3, 
+#AddHfrcDevice h3 {
+  text-align: center;
+}
+
+#buttons {
+  text-align: center;
+}
+.buttons {
+  text-align: center;
+}
+
+
+/* ------------------------------------------------------------------------------------------------ */
+/* =Font Formatting */
+
+h2 {
+  font-size: 28px;
+  line-height: 44px;
+  padding: 22px 0;
+}
+
+h3 {
+  font-size: 18px;
+  line-height: 22px;
+  padding: 1px 0;
+}
+
+p {
+  padding-bottom: 1px;
+}
+
+.sidebar h3 {
+  font-size: 16px;
+  line-height: 16px;
+  text-align: center;
+}
+
+.sidebar p {
+  padding-bottom: 1px;
+}
+
+.login p {
+  padding-left: 25px;
+  margin-bottom: -3px;
+  text-align: left;
+}
+
+.index p {
+  margin-bottom: 3px;
+  text-align: left;
+}
+.index ul li {
+  text-align: left;
+}
+.index a,
+.thanks a {
+  text-decoration: none;
+  font-weight: bold;
+  color: #0066ff;
+}
+.index a:hover,
+.thanks a:hover {
+  color: green;
+}
+
+span.username {  /* Presentation of username in sidebar */
+  display: block;
+  color: white;
+  text-align: right;
+  padding-right: 50px;
+}
+
+.url {
+  font-family:"Courier", Courier New, monospace;
+  font-size: 0.9em;
+}
+.red {
+  color: red;
+}
+
+/* These entries set the 'placeholder' text color for the various browsers */
+input::-webkit-input-placeholder, textarea::-webkit-input-placeholder { 
+    color:    #bbb;
+}
+input:-moz-placeholder, textarea:-moz-placeholder {  	/* FF 4-18 */
+    color:    #555;
+}
+input::-moz-placeholder, textarea::-moz-placeholder { 	/* FF 19+ */
+    color:    #555;
+}
+input:-ms-input-placeholder, textarea:-ms-input-placeholder {  /* IE 10+ */
+    color:    #aaa;
+}
+
+/* These set the offset of the background image icon sprite */
+#username { background-position: 10px 10px !important }
+#password { background-position: 10px -53px !important }
+#noicon { background-position: 10px -210px !important }
+
+/* ------------------------------------------------------------------------------------------------ */
+/* =Table Formatting */
+
+#usertable {
+  display: inline-block;
+  width: 50%;
+  padding-bottom: 30px;
+  overflow: auto;
+  height: 70%;
+}
+
+#statstable {
+  display: inline-block;
+  width: 75%;
+  padding: 30px;
+  overflow: auto;
+  height: 70%;
+}
+
+/* Standard tables */
+.stdtable table, 
+.stdtable td, 
+.stdtable th {
+  border: 1px solid black;
+  text-align: left;
+  font-size: 14px;
+}
+
+.stdtable table {
+  margin: 0 auto;
+  margin-bottom: 20px;
+}
+
+.stdtable input[type="text"], 
+.stdtable input[type="password"],
+.stdtable input[type="email"] {
+  -webkit-border-radius: 3px;
+  -moz-border-radius: 3px;
+  -ms-border-radius: 3px;
+  -o-border-radius: 3px;
+  border-radius: 3px;
+  -webkit-box-shadow: 0 1px 0 #fff, 0 -2px 5px rgba(0,0,0,0.08) inset;
+  -moz-box-shadow: 0 1px 0 #fff, 0 -2px 5px rgba(0,0,0,0.08) inset;
+  -ms-box-shadow: 0 1px 0 #fff, 0 -2px 5px rgba(0,0,0,0.08) inset;
+  -o-box-shadow: 0 1px 0 #fff, 0 -2px 5px rgba(0,0,0,0.08) inset;
+  box-shadow: 0 1px 0 #fff, 0 -2px 5px rgba(0,0,0,0.08) inset;
+  border: 1px solid #c8c8c8;
+  color: #777;
+  font: 13px Helvetica, Arial, sans-serif;
+  margin: 2px 0 2px;
+  padding: 3px 10px 3px 5px;
+}
+/* Classes to set the widths of the input boxes */
+.aprssym { background: #eeeeee; width: 10%; }
+.aprscall { background: #eeeeee; width: 30%; }
+.serialhidden { background: #cccccc ; width: 30%; }
+.password { background: #eeeeee; width: 50%; }
+.aprsobj { background: #eeeeee; width: 60%; }
+.serial, 
+.email { background: #eeeeee; width: 70%; }
+.spoturl,
+.aprsmsg { background: #eeeeee; width: 80%; }
+
+.stdtable select {
+  padding: 3px;
+  background-color:#cdcdcd;
+}
+
+/* Add device list table */
+.AddDev table, 
+.AddDev td, 
+.AddDev th {
+  border: 1px solid black;
+  text-align: left;
+  font-size: 14px;
+  padding: 10px;
+  margin: 0 auto;
+}
+
+.AddDev table {
+  margin-bottom: 20px;
+}
+
+
+/* ------------------------------------------------------------------------------------------------ */
+/* =Button Formatting */
+
+button.SubmitButton {
+  background: rgb(200,200,200);
+  background: -moz-linear-gradient(top,  rgba(200,200,200,1) 0%, rgba(99,101,103,1) 100%);
+  background: -webkit-linear-gradient(top,  rgba(200,200,200,1) 0%,rgba(99,101,103,1) 100%);
+  background: -o-linear-gradient(top,  rgba(200,200,200,1) 0%,rgba(99,101,103,1) 100%);
+  background: -ms-linear-gradient(top,  rgba(200,200,200,1) 0%,rgba(99,101,103,1) 100%);
+  background: linear-gradient(top,  rgba(200,200,200,1) 0%,rgba(99,101,103,1) 100%);
+  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fee79a', endColorstr='#fec151',GradientType=0 );
+  -webkit-border-radius: 15px;
+  -moz-border-radius: 15px;
+  -ms-border-radius: 15px;
+  -o-border-radius: 15px;
+  border-radius: 15px;
+  -webkit-box-shadow: 0 1px 0 rgba(255,255,255,0.8) inset;
+  -moz-box-shadow: 0 1px 0 rgba(255,255,255,0.8) inset;
+  -ms-box-shadow: 0 1px 0 rgba(255,255,255,0.8) inset;
+  -o-box-shadow: 0 1px 0 rgba(255,255,255,0.8) inset;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.8) inset;
+  border: 1px solid #080808;
+  color: #050505;
+  cursor: pointer;
+  font: bold 15px Helvetica, Arial, sans-serif;
+  height: 30px;
+  margin: 20px 0 35px 15px;
+  position: relative;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.5);
+  width: 120px;
+}
+button.SubmitButton:hover {
+  background: rgb(99,101,103);
+  background: -moz-linear-gradient(top,  rgba(99,101,103,1) 0%, rgba(200,200,200,1) 100%);
+  background: -webkit-linear-gradient(top,  rgba(99,101,103,1) 0%,rgba(200,200,200,1) 100%);
+  background: -o-linear-gradient(top,  rgba(99,101,103,1) 0%,rgba(200,200,200,1) 100%);
+  background: -ms-linear-gradient(top,  rgba(99,101,103,1) 0%,rgba(200,200,200,1) 100%);
+  background: linear-gradient(top,  rgba(99,101,103,1) 0%,rgba(200,200,200,1) 100%);
+  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fec151', endColorstr='#fee79a',GradientType=0 );
+}
+
+button.AddDevButton {
+  background: rgb(200,200,200);
+  background: -moz-linear-gradient(top,  rgba(200,200,200,1) 0%, rgba(99,101,103,1) 100%);
+  background: -webkit-linear-gradient(top,  rgba(200,200,200,1) 0%,rgba(99,101,103,1) 100%);
+  background: -o-linear-gradient(top,  rgba(200,200,200,1) 0%,rgba(99,101,103,1) 100%);
+  background: -ms-linear-gradient(top,  rgba(200,200,200,1) 0%,rgba(99,101,103,1) 100%);
+  background: linear-gradient(top,  rgba(200,200,200,1) 0%,rgba(99,101,103,1) 100%);
+  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fee79a', endColorstr='#fec151',GradientType=0 );
+  -webkit-border-radius: 15px;
+  -moz-border-radius: 15px;
+  -ms-border-radius: 15px;
+  -o-border-radius: 15px;
+  border-radius: 15px;
+  -webkit-box-shadow: 0 1px 0 rgba(255,255,255,0.8) inset;
+  -moz-box-shadow: 0 1px 0 rgba(255,255,255,0.8) inset;
+  -ms-box-shadow: 0 1px 0 rgba(255,255,255,0.8) inset;
+  -o-box-shadow: 0 1px 0 rgba(255,255,255,0.8) inset;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.8) inset;
+  border: 1px solid #080808;
+  color: #050505;
+  cursor: pointer;
+  font: bold 15px Helvetica, Arial, sans-serif;
+  height: 30px;
+  margin: 20px 0 35px 15px;
+  position: relative;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.5);
+  width: 150px;
+}
+button.AddDevButton:hover {
+  background: rgb(99,101,103);
+  background: -moz-linear-gradient(top,  rgba(99,101,103,1) 0%, rgba(200,200,200,1) 100%);
+  background: -webkit-linear-gradient(top,  rgba(99,101,103,1) 0%,rgba(200,200,200,1) 100%);
+  background: -o-linear-gradient(top,  rgba(99,101,103,1) 0%,rgba(200,200,200,1) 100%);
+  background: -ms-linear-gradient(top,  rgba(99,101,103,1) 0%,rgba(200,200,200,1) 100%);
+  background: linear-gradient(top,  rgba(99,101,103,1) 0%,rgba(200,200,200,1) 100%);
+  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fec151', endColorstr='#fee79a',GradientType=0 );
+}
+
+button.DeleteButton {
+  background: rgb(255,97,97);
+  background: -moz-linear-gradient(top,  rgba(255,97,97,1) 0%,rgba(255,3,3,1) 50%,rgba(255,0,0,1) 100%);
+  background: -webkit-linear-gradient(top,  rgba(255,97,97,1) 0%,rgba(255,3,3,1) 50%,rgba(255,0,0,1) 100%);
+  background: -o-linear-gradient(top,  rgba(255,97,97,1) 0%,rgba(255,3,3,1) 50%,rgba(255,0,0,1) 100%); 
+  background: -ms-linear-gradient(top,  rgba(255,97,97,1) 0%,rgba(255,3,3,1) 50%,rgba(255,0,0,1) 100%);
+  background: linear-gradient(top,  rgba(255,97,97,1) 0%,rgba(255,3,3,1) 50%,rgba(255,0,0,1) 100%);
+  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fee79a', endColorstr='#fec151',GradientType=0 );
+  -webkit-border-radius: 15px;
+  -moz-border-radius: 15px;
+  -ms-border-radius: 15px;
+  -o-border-radius: 15px;
+  border-radius: 15px;
+  -webkit-box-shadow: 0 1px 0 rgba(255,255,255,0.8) inset;
+  -moz-box-shadow: 0 1px 0 rgba(255,255,255,0.8) inset;
+  -ms-box-shadow: 0 1px 0 rgba(255,255,255,0.8) inset;
+  -o-box-shadow: 0 1px 0 rgba(255,255,255,0.8) inset;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.8) inset;
+  border: 1px solid #ff0000;
+  color: #050505;
+  cursor: pointer;
+  font: bold 15px Helvetica, Arial, sans-serif;
+  height: 30px;
+  margin: 20px 0 35px 15px;
+  position: relative;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.5);
+  width: 120px;
+}
+button.DeleteButton:hover {
+  background: rgb(255,0,0,1);
+  background: -moz-linear-gradient(top,  rgba(255,0,0,1) 0%,rgba(255,3,3,1) 50%,rgba(255,97,97,1) 100%);
+  background: -webkit-linear-gradient(top,  rgba(255,0,0,1) 0%,rgba(255,3,3,1) 50%,rgba(255,97,97,1) 100%);
+  background: -o-linear-gradient(top,  rgba(255,0,0,1) 0%,rgba(255,3,3,1) 50%,rgba(255,97,97,1) 100%);
+  background: -ms-linear-gradient(top,  rgba(255,0,0,1) 0%,rgba(255,3,3,1) 50%,rgba(255,97,97,1) 100%);
+  background: linear-gradient(top,  rgba(255,0,0,1) 0%,rgba(255,3,3,1) 50%,rgba(255,97,97,1) 100%);
+  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fec151', endColorstr='#fee79a',GradientType=0 );
+}
+
+button.LoginButton {
+  background: rgb(254,231,154);
+  background: -moz-linear-gradient(top,  rgba(254,231,154,1) 0%, rgba(254,193,81,1) 100%);
+  background: -webkit-linear-gradient(top,  rgba(254,231,154,1) 0%,rgba(254,193,81,1) 100%);
+  background: -o-linear-gradient(top,  rgba(254,231,154,1) 0%,rgba(254,193,81,1) 100%);
+  background: -ms-linear-gradient(top,  rgba(254,231,154,1) 0%,rgba(254,193,81,1) 100%);
+  background: linear-gradient(top,  rgba(254,231,154,1) 0%,rgba(254,193,81,1) 100%);
+  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fee79a', endColorstr='#fec151',GradientType=0 );
+  -webkit-border-radius: 30px;
+  -moz-border-radius: 30px;
+  -ms-border-radius: 30px;
+  -o-border-radius: 30px;
+  border-radius: 30px;
+  -webkit-box-shadow: 0 1px 0 rgba(255,255,255,0.8) inset;
+  -moz-box-shadow: 0 1px 0 rgba(255,255,255,0.8) inset;
+  -ms-box-shadow: 0 1px 0 rgba(255,255,255,0.8) inset;
+  -o-box-shadow: 0 1px 0 rgba(255,255,255,0.8) inset;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.8) inset;
+  border: 1px solid #D69E31;
+  color: #85592e;
+  cursor: pointer;
+  float: left;
+  font: bold 15px Helvetica, Arial, sans-serif;
+  height: 30px;
+  margin: 20px 0 35px 15px;
+  position: relative;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.5);
+  width: 120px;
+}
+button.LoginButton:hover {
+  background: rgb(254,193,81);
+  background: -moz-linear-gradient(top,  rgba(254,193,81,1) 0%, rgba(254,231,154,1) 100%);
+  background: -webkit-linear-gradient(top,  rgba(254,193,81,1) 0%,rgba(254,231,154,1) 100%);
+  background: -o-linear-gradient(top,  rgba(254,193,81,1) 0%,rgba(254,231,154,1) 100%);
+  background: -ms-linear-gradient(top,  rgba(254,193,81,1) 0%,rgba(254,231,154,1) 100%);
+  background: linear-gradient(top,  rgba(254,193,81,1) 0%,rgba(254,231,154,1) 100%);
+  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fec151', endColorstr='#fee79a',GradientType=0 );
+}
+
+button.ResetButton {
+  background: rgb(254,231,154);
+  background: -moz-linear-gradient(top,  rgba(254,231,154,1) 0%, rgba(254,193,81,1) 100%);
+  background: -webkit-linear-gradient(top,  rgba(254,231,154,1) 0%,rgba(254,193,81,1) 100%);
+  background: -o-linear-gradient(top,  rgba(254,231,154,1) 0%,rgba(254,193,81,1) 100%);
+  background: -ms-linear-gradient(top,  rgba(254,231,154,1) 0%,rgba(254,193,81,1) 100%);
+  background: linear-gradient(top,  rgba(254,231,154,1) 0%,rgba(254,193,81,1) 100%);
+  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fee79a', endColorstr='#fec151',GradientType=0 );
+  -webkit-border-radius: 30px;
+  -moz-border-radius: 30px;
+  -ms-border-radius: 30px;
+  -o-border-radius: 30px;
+  border-radius: 30px;
+  -webkit-box-shadow: 0 1px 0 rgba(255,255,255,0.8) inset;
+  -moz-box-shadow: 0 1px 0 rgba(255,255,255,0.8) inset;
+  -ms-box-shadow: 0 1px 0 rgba(255,255,255,0.8) inset;
+  -o-box-shadow: 0 1px 0 rgba(255,255,255,0.8) inset;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.8) inset;
+  border: 1px solid #D69E31;
+  color: #85592e;
+  cursor: pointer;
+  font: bold 15px Helvetica, Arial, sans-serif;
+  height: 30px;
+  margin: 20px 0 35px 15px;
+  position: relative;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.5);
+  width: 120px;
+}
+button.ResetButton:hover {
+  background: rgb(254,193,81);
+  background: -moz-linear-gradient(top,  rgba(254,193,81,1) 0%, rgba(254,231,154,1) 100%);
+  background: -webkit-linear-gradient(top,  rgba(254,193,81,1) 0%,rgba(254,231,154,1) 100%);
+  background: -o-linear-gradient(top,  rgba(254,193,81,1) 0%,rgba(254,231,154,1) 100%);
+  background: -ms-linear-gradient(top,  rgba(254,193,81,1) 0%,rgba(254,231,154,1) 100%);
+  background: linear-gradient(top,  rgba(254,193,81,1) 0%,rgba(254,231,154,1) 100%);
+  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fec151', endColorstr='#fee79a',GradientType=0 );
+}
+
+
+/* ------------------------------------------------------------------------------------------------ */
+/* =Alert boxes */
+
+#alertbox.normal {
+  display: inline-block;
+  width: 40%;
+  text-align: left;
+}
+#alertbox.login {
+  position: absolute;
+  top: 110px;
+  left: 140px;
+  margin-left: 20%;
+  z-index: 100;
+  display: inline-block;
+  width: 40%;
+  text-align: left;
+}
+#alertbox.map, 
+#alertbox1.map, 
+#alertbox2.map {
+  position: absolute;
+  top: 110px;
+  left: 180px;
+  margin-left: 20%;
+  z-index: 5;
+  display: inline-block;
+  width: 40%;
+  text-align: left;
+  display: none; 
+}
+
+.alert-box {
+  color:#555;
+  border-radius:10px;
+  font-family:Tahoma,Geneva,Arial,sans-serif;font-size:11px;
+  padding:10px 10px 10px 36px;
+  margin:10px;
+}
+/* set bold uppercase font for the span */
+.alert-box span {
+  font-weight:bold;
+  text-transform:uppercase;
+}
+/* Set colour and icon for message types */
+.error {
+  background:#ffecec url('images/error.png') no-repeat 10px 50%;
+  border:1px solid #f5aca6;
+}
+.success {
+  background:#e9ffd9 url('images/success.png') no-repeat 10px 50%;
+  border:1px solid #a6ca8a;
+}
+.warning {
+  background:#fff8c4 url('images/warning.png') no-repeat 10px 50%;
+  border:1px solid #f2c779;
+}
+.notice {
+  background:#e3f7fc url('images/notice.png') no-repeat 10px 50%;
+  border:1px solid #8ed9f6;
+}
+
+/* ------------------------------------------------------------------------------------------------ */
+/* =Tooltip Popups */
+
+#linkbuttons {
+  padding: 10px;
+  text-align: center;
+  height: 28px;
+}
+
+#paypal {
+  position: absolute;
+  display: block;
+  bottom: 200px;
+  text-align: left;
+}
+#paypalbtn {
+  margin-left: 30px;
+}
+
+.ui-tooltip {
+  max-width: 350px;
+  font-size: 8px;
+}
+
+/* ------------------------------------------------------------------------------------------------ */
+/*                                          Modal Popups                                            */
+/* ------------------------------------------------------------------------------------------------ */
+
+.modalDialog {
+        position: fixed;
+        font-family: Arial, Helvetica, sans-serif;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        background: rgba(0,0,0,0.8);
+        z-index: 99999;
+        opacity:0;
+        -webkit-transition: opacity 400ms ease-in;
+        -moz-transition: opacity 400ms ease-in;
+        transition: opacity 400ms ease-in;
+        pointer-events: none;
+}
+.modalDialog:target {
+        opacity:1;
+        pointer-events: auto;
+}
+.modalDialog > div {
+        width: 450px;
+        position: relative;
+        margin: 10% auto;
+        padding: 5px 20px 33px 20px;
+        border-radius: 10px;
+        background: #fff;
+        background: -moz-linear-gradient(#fff, #999);
+        background: -webkit-linear-gradient(#fff, #999);
+        background: -o-linear-gradient(#fff, #999);
+}
+
+
+/* Modal Popup Close (X) */
+.close {
+        background: #606061;
+        color: #FFFFFF;
+        line-height: 25px;
+        position: absolute;
+        right: -12px;
+        text-align: center;
+        top: -10px;
+        width: 24px;
+        text-decoration: none;
+        font-weight: bold;
+        -webkit-border-radius: 12px;
+        -moz-border-radius: 12px;
+        border-radius: 12px;
+        -moz-box-shadow: 1px 1px 3px #000;
+        -webkit-box-shadow: 1px 1px 3px #000;
+        box-shadow: 1px 1px 3px #000;
+}
+.close:hover { background: #00d9ff; }
+.block { display: block; }
+.left { float: left; display: block; }
+

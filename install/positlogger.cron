@@ -1,0 +1,9 @@
+# SPOT collector
+*/7    * * * *   root cd /usr/local/scripts/positlogger/backend ; ./getspot.pl >/dev/null 2>&1
+
+# SPOT Verification
+04,34  * * * *   root cd /usr/local/scripts/positlogger/backend ; ./verifyspot.pl > /dev/null 2>&1
+
+# SPOT2APRS
+*/5    * * * *   root cd /usr/local/scripts/positlogger/backend ; ./spot2aprs.pl >/dev/null 2>&1
+
